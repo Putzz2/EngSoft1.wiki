@@ -134,3 +134,86 @@ Cliente chega à loja e solicita um veículo dentro de uma faixa de preço espec
 6. Atendente conclui a transação.
 7. Cliente paga o valor do veículo.
 8. Atendente inicia transferência de documentos.
+
+# 2.4 Objetos/Classes
+
+## 2.4.1 Modelo Conceitual/Classes de Análise/Modelo de Domínio
+
+Nesta seção, exploraremos o modelo conceitual do sistema de venda de AUTOS, identificando as principais classes, associações, nomes das associações, multiplicidades e atributos.
+
+![hLN1Rjim3BtdAmIVjWKfjgiFGxi60teOMg1RxupD6CGaqQCaRzYmVn-TE7BYD442p9V05Fdu-CJdt8O84fEpirbb8GJpJ26YWtjshS0B-XhkKcJpPsRqcHloL178cxUbwPZgsTzTtRqbz167n8NnxB0qpr78DqD8OSbEOX4jhjaVfivDY-57eW3oWbGboo4tt9uBWgNV85kQZzwInsDETr](https://github.com/Putzz2/EngSoft1/assets/126510497/1984ea2d-e950-4883-9f22-cff1dcb475f0)
+
+
+@startuml
+
+class SistemaCompraVendaAuto {
+    + iniciar(): void
+}
+
+class Cliente {
+    - nome: String
+    - email: String
+    - telefone: String
+    + pesquisarVeiculos(): void
+    + realizarCompraOnline(): void
+}
+
+class Atendente {
+    - nome: String
+    + auxiliarClienteCompra(): void
+    + elaborarContrato(): void
+    + concluirTransacao(): void
+}
+
+class Veiculo {
+    - marca: String
+    - modelo: String
+    - ano: int
+    - preco: Double
+}
+
+class Transacao {
+    - data: Date
+    - valor: Double
+    - status: String
+}
+
+class PlataformaDesenvolvimento {
+    - linguagemProgramacao: String
+    - bancoDados: String
+    - framework: String
+    - ambienteDesenvolvimento: String
+}
+
+class PlataformaOperacao {
+    - presencial: Boolean
+    - online: Boolean
+}
+
+class ModoOperacao {
+    - presencial: Boolean
+    - online: Boolean
+}
+
+class FuncaoProduto {
+    - descricao: String
+}
+
+class CaracteristicasUsuarios {
+    - gruposUsuarios: String
+    - nivelInstrucao: String
+    - proficienciaInformatica: String
+}
+
+SistemaCompraVendaAuto "1" -- "1..*" Cliente : utiliza >
+SistemaCompraVendaAuto "1" -- "1..*" Atendente : utiliza >
+Cliente "1" -- "0..*" Veiculo : possui >
+Atendente "1" -- "0..*" Veiculo : vende >
+Atendente "1" -- "0..*" Transacao : registra >
+SistemaCompraVendaAuto "1" -- "1" PlataformaDesenvolvimento : utiliza >
+SistemaCompraVendaAuto "1" -- "1" PlataformaOperacao : utiliza >
+SistemaCompraVendaAuto "1" -- "1" ModoOperacao : oferece >
+SistemaCompraVendaAuto "1" -- "1..*" FuncaoProduto : oferece >
+SistemaCompraVendaAuto "1" -- "1" CaracteristicasUsuarios : possui >
+
+@enduml
