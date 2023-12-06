@@ -4,4 +4,4 @@
 
 ***
 
-**Título: EngSoft1 - Sistema Integrado de Compra e Venda de AUTO1. **
+Título: EngSoft1 - Sistema Integrado de Compra e Venda de AUTO1. 
