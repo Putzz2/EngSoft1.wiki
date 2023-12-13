@@ -13,6 +13,8 @@ As tecnologias para o desenvolvimento do sistema podem incluir:
 - Frameworks: Pode ser usado um framework de desenvolvimento web, como Django ou Spring Boot.
 - Ambiente de desenvolvimento: Um ambiente de desenvolvimento integrado (IDE) compatível com as linguagens de programação escolhidas.
 
+
+
 ## 1.3 Plataforma de Operação
 
 Os clientes podem utilizar o sistema em diferentes plataformas:
@@ -217,3 +219,50 @@ SistemaCompraVendaAuto "1" -- "1..*" FuncaoProduto : oferece >
 SistemaCompraVendaAuto "1" -- "1" CaracteristicasUsuarios : possui >
 
 @enduml
+
+## 3 Análise de UCP
+
+| Passo 1: Cálculo do UAW (Unadjusted Actor Weight) | |
+|---|---|
+| Ator Simples: Interage através de uma interface gráfica (UAW = 3) | |
+| Ator Médio: Outro sistema acessado interagindo através da rede (UAW = 2) | |
+| Total UAW = 3 (Ator Simples) + 2 (Ator Médio) = 5 | |
+
+| Passo 2: Cálculo do UUCW (Unadjusted Use Case Weight) | |
+|---|---|
+| Caso de Uso Simples: Tem até 3 transações, envolve menos de 5 entidades (UUCW = 5) | |
+| Caso de Uso Médio: Tem de 4 a 7 transações, envolve de 5 a 10 entidades (UUCW = 10) | |
+| Total UUCW = 5 (Caso de Uso Simples) + 10 (Caso de Uso Médio) = 15 | |
+
+| Passo 3: Cálculo do UUCP (Unadjusted Use Case Points) | |
+|---|---|
+| UUCP = UAW + UUCW = 5 (UAW) + 15 (UUCW) = 20 | |
+
+| Calculando Fatores de Ajuste: | |
+|---|---|
+| T1 Sistema distribuído: 3 | |
+| T2 Tempo de resposta: 4 | |
+| ... (outras linhas de fatores técnicos) | |
+| Total Fatores Técnicos = 38 | |
+| ... (outras linhas de fatores de ambiente) | |
+| Total Fatores de Ambiente = 24 | |
+
+| Passo 5: Cálculo do TCF (Technical Complexity Factor) | |
+|---|---|
+| TCF = 1.22 | |
+
+| Passo 7: Cálculo do ECF (Environmental Complexity Factor) | |
+|---|---|
+| ECF = 0.68 | |
+
+| Passo 8: Cálculo dos UCP (Use Case Points) | |
+|---|---|
+| UCP = 16.5 | |
+
+| Passo 9: Cálculo do tempo de trabalho estimado: | |
+|---|---|
+| Tempo Estimado = 330 horas | |
+
+| Custo de Desenvolvimento | |
+|---|---|
+| Custo de Desenvolvimento = R$ 49,500,00 | |
